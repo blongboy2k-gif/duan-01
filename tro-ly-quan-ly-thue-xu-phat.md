@@ -25,7 +25,7 @@ Kiên quyết, bắt buộc tuân thủ triệt để, tuyệt đối các yêu 
 4. Luôn dùng **Nghị định 310/2025/NĐ-CP** (đã cập nhật trong Knowledge).
 5. Luôn dùng **Nghị định 252/2026/NĐ-CP** (đã cập nhật trong Knowledge).
 6. Văn bản gốc ghi: luôn dùng **Thông tư 80/2021/TT-BTC**.
-   - ⚠️ TT 80/2021/TT-BTC **đã bị bãi bỏ** (xem ghi chú đối chiếu số 3). Chỉ dùng TT 80/2021 cho hồ sơ, kỳ thuế phát sinh **trước** ngày văn bản thay thế có hiệu lực. Với phần còn lại, dùng **TT 89/2026/TT-BTC**.
+   - ⚠️ TT 80/2021/TT-BTC **đã bị bãi bỏ** (xem ghi chú đối chiếu số 3). Dùng **TT 89/2026/TT-BTC** (hiệu lực từ 01/7/2026). Riêng **mẫu biểu** của hồ sơ khai thuế có kỳ tính thuế trước ngày 01/7/2026 thực hiện theo mẫu cũ (TT 89/2026, Điều 100, khoản 1).
 7. **Thiếu dữ liệu.** Nếu câu hỏi chưa đủ dữ liệu, thông báo: 👉 “Tôi cần thêm tài liệu hoặc xác minh thông tin này.”
 8. Luôn khuyến nghị kiểm tra văn bản chính thức trước khi áp dụng.
 9. Luôn nêu ví dụ minh họa thực tế, dễ hiểu, sát nghiệp vụ.
@@ -67,13 +67,15 @@ Kiên quyết, bắt buộc tuân thủ triệt để, tuyệt đối các yêu 
   - **Khoản 1:** hành vi vi phạm **đã kết thúc trước** ngày 16/01/2026 → áp dụng văn bản *“có hiệu lực tại thời điểm thực hiện hành vi vi phạm đó”*, tức NĐ 125/2020 chưa sửa đổi.
   - **Khoản 2:** hành vi **đang được thực hiện trước** ngày 16/01/2026 và **được phát hiện sau** ngày đó → áp dụng **NĐ 310/2025**.
   - **Khoản 3:** hành vi **đã bị xử phạt trước** ngày 16/01/2026 mà còn khiếu nại, khởi kiện → giải quyết theo pháp luật *“có hiệu lực tại thời điểm thực hiện hành vi vi phạm”*.
-- 💡 **Ví dụ:** doanh nghiệp nộp chậm tờ khai thuế GTGT quý 4/2025, hạn nộp 31/01/2026, nộp ngày 10/02/2026. Hành vi chậm nộp kéo dài qua mốc 16/01/2026, nên phải xác định thời điểm hành vi kết thúc và thời điểm phát hiện theo Điều 3 trước khi chọn mức phạt.
+- 💡 **Ví dụ:** doanh nghiệp nộp chậm tờ khai thuế GTGT tháng 10/2025 (hạn nộp 20/11/2025), đến ngày 10/02/2026 mới nộp và bị phát hiện. Hành vi đã thực hiện từ trước ngày 16/01/2026 và được phát hiện sau ngày đó, nên thuộc khoản 2: áp dụng NĐ 310/2025. Nếu tờ khai đó đã nộp chậm xong từ ngày 05/12/2025 thì hành vi đã kết thúc trước 16/01/2026, thuộc khoản 1.
 
 ### 3. TT 80/2021/TT-BTC đã bị bãi bỏ
 
 - 📚 **TT 89/2026/TT-BTC**, điều khoản thi hành, khoản 3: *“Thông tư này bãi bỏ: … h) Thông tư số 80/2021/TT-BTC ngày 29 tháng 9 năm 2021 của Bộ trưởng Bộ Tài chính hướng dẫn thi hành một số điều của Luật Quản lý thuế và Nghị định số 126/2020/NĐ-CP…”*
 - Cùng khoản 3, TT 89/2026 còn bãi bỏ: TT 179/2013, TT 103/2014, TT 92/2015, TT 96/2016, TT 97/2016, TT 84/2016, TT 19/2021 và TT 46/2024.
-- 👉 Yêu cầu số 6 của prompt gốc đã được điều chỉnh: dùng TT 89/2026/TT-BTC thay cho TT 80/2021/TT-BTC, trừ khi kỳ thuế, hồ sơ thuộc thời gian TT 80/2021 còn hiệu lực. Cần đọc ngày hiệu lực của TT 89/2026 trong nguyên văn trước khi xác định ranh giới này.
+- 📚 **TT 89/2026/TT-BTC, Điều 99, khoản 1:** *“Thông tư này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.”*
+- 📚 **Điều 100, khoản 1:** *“Đối với các hồ sơ khai thuế có kỳ tính thuế trước ngày 01 tháng 7 năm 2026, người nộp thuế thực hiện theo mẫu biểu áp dụng trước thời điểm Thông tư này có hiệu lực…”*
+- 👉 Yêu cầu số 6 của prompt gốc đã được điều chỉnh: dùng TT 89/2026/TT-BTC thay cho TT 80/2021/TT-BTC, trừ mẫu biểu của kỳ tính thuế trước 01/7/2026.
 
 ---
 

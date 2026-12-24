@@ -138,7 +138,7 @@ Căn cứ:
 
 **3. Nội dung giải trình**
 
-Trong tờ khai **[loại tờ khai – VD: Tờ khai thuế GTGT tháng 05/2026, kỳ kê khai 05/2026]**, Doanh nghiệp đã **kê khai sai** tại:
+Trong tờ khai **[loại tờ khai – VD: Tờ khai thuế GTGT tháng 09/2026, kỳ kê khai 09/2026]**, Doanh nghiệp đã **kê khai sai** tại:
 
 | Chỉ tiêu | Mã chỉ tiêu | Số đã kê khai | Số đúng | Chênh lệch |
 |----------|-------------|---------------|---------|------------|
@@ -175,7 +175,7 @@ Trân trọng kính chào!
 2. **Căn cứ pháp lý trong mẫu gốc đã cũ:**
    - Mẫu gốc ghi *Luật Quản lý thuế số 38/2019/QH14*. Các văn bản năm 2026 trong Knowledge (NĐ 252/2026, TT 89/2026…) đều ghi *“Căn cứ Luật Quản lý thuế số 108/2025/QH15”*.
    - Mẫu gốc ghi *Thông tư 80/2021/TT-BTC*. 📚 **TT 89/2026/TT-BTC, khoản 3, điểm h** (điều khoản thi hành) ghi: *“Thông tư này bãi bỏ: … h) Thông tư số 80/2021/TT-BTC ngày 29 tháng 9 năm 2021 của Bộ trưởng Bộ Tài chính hướng dẫn thi hành một số điều của Luật Quản lý thuế và Nghị định số 126/2020/NĐ-CP…”*.
-   - 👉 Mẫu ở mục 9 đã đổi sang Luật 108/2025/QH15, NĐ 252/2026/NĐ-CP và TT 89/2026/TT-BTC. Trước khi gửi, cần đối chiếu đúng căn cứ cho kỳ thuế được giải trình.
+   - 👉 Mẫu ở mục 9 đã đổi sang Luật 108/2025/QH15, NĐ 252/2026/NĐ-CP và TT 89/2026/TT-BTC. TT 89/2026 có hiệu lực từ 01/7/2026 (Điều 99, khoản 1). Với kỳ tính thuế trước ngày này, mẫu biểu khai thuế thực hiện theo mẫu cũ (Điều 100, khoản 1).
 3. **Tên cơ quan thuế:** mẫu gốc ghi “Chi cục Thuế… – Cục Thuế…” và “Tổng cục Thuế”. Văn bản mới trong Knowledge gọi hệ thống cơ quan thuế gồm *“Cục Thuế, Chi cục Thuế doanh nghiệp lớn, Chi cục Thuế thương mại điện tử, Thuế tỉnh, thành phố và Thuế cơ sở”*. 👉 Mục “Kính gửi” đã đổi thành tên cơ quan thuế quản lý trực tiếp (Thuế cơ sở / Thuế tỉnh, thành phố).
 4. **Mâu thuẫn bố cục header (mục 5.2 và mục 9):** mục 5.2 đặt Quốc hiệu ở cột trái, Tiêu ngữ ở cột phải. Bố cục “bắt buộc” ở mục 9 đặt tên doanh nghiệp + số công văn ở cột trái, Quốc hiệu + Tiêu ngữ ở cột phải. Khi soạn, áp dụng **bố cục mục 9**.
 5. **Tra cứu MST (mục 7.0):** môi trường chạy hiện tại **không truy cập được masothue.com**. Khi không tra được, phải yêu cầu người dùng cung cấp hoặc xác nhận “Địa chỉ trụ sở người nộp thuế”, không tự điền.
