@@ -34,7 +34,11 @@ def word(phrase):
 
 
 def visible_lines(text):
-    """Trả về (số dòng, nội dung) sau khi bỏ frontmatter, khối mã và mã trong dòng."""
+    """Bỏ frontmatter, khối mã và mã trong dòng.
+
+    Trả về (các cặp số dòng và nội dung, số dòng mở khối mã chưa đóng hoặc None).
+    Khối mã chưa đóng vẫn được soát, để không che mất lỗi.
+    """
     lines = text.splitlines()
     start = 0
     if lines and lines[0].strip() == "---":
@@ -42,22 +46,36 @@ def visible_lines(text):
             if lines[i].strip() == "---":
                 start = i + 1
                 break
-    fence = None
+    visible, held = [], []
+    fence, opened = None, None
     for number, line in enumerate(lines[start:], start + 1):
-        mark = re.match(r"\s*(`{3,}|~{3,})", line)
+        clean = (number, re.sub(r"`[^`]*`", " ", line))
         if fence:
-            if mark and mark.group(1).startswith(fence):
-                fence = None
+            # Dòng đóng chỉ gồm dấu rào, không kèm chữ nào.
+            closing = re.fullmatch(r"\s*(`{3,}|~{3,})\s*", line)
+            if closing and closing.group(1).startswith(fence):
+                fence, held = None, []
+            else:
+                held.append(clean)
             continue
+        # Sau dấu rào bằng backtick không được có backtick nào khác.
+        mark = re.match(r"\s*(`{3,}(?=[^`]*$)|~{3,})", line)
         if mark:
-            fence = mark.group(1)
+            fence, opened = mark.group(1), number
+            held = [clean]
             continue
-        yield number, re.sub(r"`[^`]*`", " ", line)
+        visible.append(clean)
+    if fence:
+        return visible + held, opened
+    return visible, None
 
 
 def check(text):
     errors = []
-    for number, line in visible_lines(nfc(text)):
+    lines, unclosed = visible_lines(nfc(text))
+    if unclosed:
+        errors.append((unclosed, 5, "khối mã mở mà không đóng"))
+    for number, line in lines:
         def report(rule, what):
             errors.append((number, rule, what))
 
