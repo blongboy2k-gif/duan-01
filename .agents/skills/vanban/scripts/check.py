@@ -33,6 +33,15 @@ def word(phrase):
     return re.compile(r"(?<!\w)" + re.escape(nfc(phrase)) + r"(?!\w)", re.I)
 
 
+def is_frontmatter(block):
+    """Chỉ coi là frontmatter khi giống YAML, để đường kẻ đầu bài không che lỗi."""
+    key = r"[A-Za-z_][A-Za-z0-9_\-]*:(\s.*)?"
+    if not block or not re.fullmatch(key, block[0]):
+        return False
+    # Sau khóa đầu tiên: khóa khác, dòng thụt lề, mục danh sách, chú thích, dòng trống.
+    return all(re.fullmatch(key + r"|\s+.*|-\s.*|#.*|", line) for line in block)
+
+
 def visible_lines(text):
     """Bỏ frontmatter, khối mã và mã trong dòng.
 
@@ -44,7 +53,8 @@ def visible_lines(text):
     if lines and lines[0].strip() == "---":
         for i in range(1, len(lines)):
             if lines[i].strip() == "---":
-                start = i + 1
+                if is_frontmatter(lines[1:i]):
+                    start = i + 1
                 break
     visible, held = [], []
     fence, opened = None, None
