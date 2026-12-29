@@ -33,31 +33,59 @@ def word(phrase):
     return re.compile(r"(?<!\w)" + re.escape(nfc(phrase)) + r"(?!\w)", re.I)
 
 
+def is_frontmatter(block):
+    """Chỉ coi là frontmatter khi giống YAML, để đường kẻ đầu bài không che lỗi."""
+    key = r"[A-Za-z_][A-Za-z0-9_\-]*:(\s.*)?"
+    if not block or not re.fullmatch(key, block[0]):
+        return False
+    # Sau khóa đầu tiên: khóa khác, dòng thụt lề, mục danh sách, chú thích, dòng trống.
+    return all(re.fullmatch(key + r"|\s+.*|-\s.*|#.*|", line) for line in block)
+
+
 def visible_lines(text):
-    """Trả về (số dòng, nội dung) sau khi bỏ frontmatter, khối mã và mã trong dòng."""
+    """Bỏ frontmatter, khối mã và mã trong dòng.
+
+    Trả về (các cặp số dòng và nội dung, số dòng mở khối mã chưa đóng hoặc None).
+    Khối mã chưa đóng vẫn được soát, để không che mất lỗi.
+    """
     lines = text.splitlines()
     start = 0
     if lines and lines[0].strip() == "---":
         for i in range(1, len(lines)):
             if lines[i].strip() == "---":
-                start = i + 1
+                if is_frontmatter(lines[1:i]):
+                    start = i + 1
                 break
-    fence = None
+    visible, held = [], []
+    fence, opened = None, None
     for number, line in enumerate(lines[start:], start + 1):
-        mark = re.match(r"\s*(`{3,}|~{3,})", line)
+        clean = (number, re.sub(r"`[^`]*`", " ", line))
         if fence:
-            if mark and mark.group(1).startswith(fence):
-                fence = None
+            # Dòng đóng chỉ gồm dấu rào, không kèm chữ nào.
+            closing = re.fullmatch(r"\s*(`{3,}|~{3,})\s*", line)
+            if closing and closing.group(1).startswith(fence):
+                fence, held = None, []
+            else:
+                held.append(clean)
             continue
+        # Sau dấu rào bằng backtick không được có backtick nào khác.
+        mark = re.match(r"\s*(`{3,}(?=[^`]*$)|~{3,})", line)
         if mark:
-            fence = mark.group(1)
+            fence, opened = mark.group(1), number
+            held = [clean]
             continue
-        yield number, re.sub(r"`[^`]*`", " ", line)
+        visible.append(clean)
+    if fence:
+        return visible + held, opened
+    return visible, None
 
 
 def check(text):
     errors = []
-    for number, line in visible_lines(nfc(text)):
+    lines, unclosed = visible_lines(nfc(text))
+    if unclosed:
+        errors.append((unclosed, 5, "khối mã mở mà không đóng"))
+    for number, line in lines:
         def report(rule, what):
             errors.append((number, rule, what))
 
